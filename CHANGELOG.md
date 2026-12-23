@@ -9,6 +9,16 @@ Released versions below are reconstructed from `git log`/tag history as of 2026-
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-23
+
+A new website. The app itself is unchanged, and the macOS and Linux installers are still untested on real hardware.
+
+### Changed
+- The website at https://kinetube.ujjwal.fyi has a new home page laid out after the peec.ai home page (issue #29, ADR-045): an announcement bar, a hero with three tabs that move on their own over a picture of the app, the services and tools kinetube uses, a picture of a download running with no server in between, five feature sections with a step nav, the transcript formats, the file types it writes, three of its limits, the last six releases, the guides, the questions and a dark closing band and footer. Every picture is drawn from the real app's screens and labels. Nothing on the page names a customer, a quote or a rating.
+- The whole site, docs included, uses new neutral colours, Inter for text and Geist for headings, both self-hosted and credited in `site/THIRD_PARTY_NOTICES.md`. The wordmark keeps Unbounded and the logo is unchanged. Muted text is `#666666` so it passes WCAG AA.
+- A Pause button in the hero stops the tabs and every looping animation, and with reduced motion on nothing slides or loops.
+- The site no longer uses the `motion` package or the recorded app clips; every animation is CSS, so the home page loads less.
+
 ## [2.1.3] - 2026-11-03
 
 kinetube starts when another program uses port 3001. The macOS and Linux installers are still untested on real hardware.

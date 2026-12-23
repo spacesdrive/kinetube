@@ -220,7 +220,7 @@ Run this before you ship any change the automated tests do not fully cover. Use 
 ### Settings and yt-dlp update
 
 - [ ] Change the download folder, the file name options and the default quality, then press Save: a "Settings saved" toast appears. Restart the app: the settings are still there
-- [ ] About shows the app version from the root `package.json` (2.1.3), in the desktop app and in a plain browser
+- [ ] About shows the app version from the root `package.json` (2.2.0), in the desktop app and in a plain browser
 - [ ] With another program on `[::]:3001` (a Next.js dev server, or `node -e "require('http').createServer((q, s) => s.end('other')).listen(3001, '::')"`), start the packaged app: it opens normally, and the page comes from kinetube, not the other program
 - [ ] Settings shows the installed yt-dlp version. "Check for updates" says it is up to date or offers the newer release
 - [ ] Update yt-dlp: a progress bar runs and the new version shows afterwards. `yt-dlp --version` in a terminal shows the same version
@@ -273,6 +273,18 @@ Run these against the dev backend on port 3001. Each of the three `curl` command
 ### Console
 
 - [ ] Press F12: no uncaught errors and no React warnings during the flows above
+
+### Website (`site/`)
+
+Run `npm run build` and `npx vite preview` in `site/`, then check the preview (`docs/workflows/SITE.md`).
+
+- [ ] The home page at 1440 px in light and dark and at 390 px: nothing scrolls sideways, no text is cut off, and the console has no errors
+- [ ] The hero tabs move on their own; Pause stops them and every looping animation, and the button then says Play
+- [ ] With the focus on a hero tab, the arrow keys, Home and End move between the tabs
+- [ ] With reduced motion on, nothing slides or loops, the tabs stay still, and the mission picture shows its last frame at once
+- [ ] The step nav at the bottom marks the feature section in view, and each step scrolls to its section
+- [ ] Each FAQ answer opens and closes, and the docs pages use the same fonts and colours in both themes
+- [ ] Every claim on the page matches the app: no customer logos, quotes, ratings or numbers kinetube does not have
 
 ## Adding a test
 

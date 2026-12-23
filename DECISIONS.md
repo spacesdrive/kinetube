@@ -785,3 +785,22 @@ New packages, all in `site/` only: `motion` (the scroll story and product pictur
 **Decision:** The packaged app appends Chromium's `--host-resolver-rules=MAP localhost 127.0.0.1`, and Electron's health check opens a new connection for each try. The window still loads `http://localhost:3001`, and the backend still listens on 127.0.0.1 only.
 
 **Reasoning:** another program on `[::]:3001`, such as a Next.js dev server, made kinetube report that its backend did not start (issue #28). The backend could bind 127.0.0.1:3001 beside it, but the health check reused a kept-alive connection that reached the other program first, and Chromium tries IPv6 first for `localhost`, so the page would have come from the other program too. Loading `http://127.0.0.1:3001` instead would change the page's origin and lose every saved setting, which lives in that origin's localStorage. Listening on `::1` as well would widen what the backend listens on, which the security rules forbid without a review. The resolver rule changes only where `localhost` connects inside kinetube's own window, so the origin, the settings and the 127.0.0.1-only rule all stay as they are. Development skips it because Vite may listen on `::1`.
+
+---
+
+## ADR-045: The website follows the peec.ai home page
+
+**Date:** 2026-12-23
+**Status:** Accepted
+
+**Decision:** The home page in `site/` is rebuilt after the structure of the peec.ai home page: an announcement bar, the 60px navbar, a centred hero with three auto-advancing tabs over a 1230px picture of the app, a logo row, a mission block with streaming steps, five feature sections with a sticky step nav, an integrations row, an arc of floating tiles, three stat cards, a 3 by 2 grid, a carousel of paper cards, the FAQ, a dark closing band and a dark footer, at peec's measured sizes, type scale, colours, shadows, radii, blur and timing. Every section is rewritten for kinetube: the copy comes from the docs and the changelog, the pictures are React drawings of the real app with its own labels, and one made-up person (`mockups/demo.ts`) appears across them. The site gets its own neutral tokens, Inter for text and Geist for headings, both self-hosted; Unbounded stays for the wordmark only, and DM Sans leaves the site. The docs take the same tokens and fonts. The `motion` package is removed, because every animation is now CSS.
+
+Where the site differs from peec, on purpose:
+- Muted text is `#666666`, not peec's 50% ink, which reads at about 3.9:1 and fails WCAG AA. Status colours are darkened until each passes 4.5:1 as text.
+- peec's customer logos, case studies and quotes have no honest counterpart, so the logo row names the services kinetube talks to and the tools it installs, the stat cards show the app's own limits (4K, 500 posts, 12 languages), and the quote grid lists what each recent release changed. yt-dlp, whisper.cpp and instaloader have no public mark, so they get a plain icon beside their name.
+- The hero adds a Pause button that stops the tab rotation and every looping animation (WCAG 2.2.2), and a line under the buttons with the version and the macOS and Linux installers.
+- The page does not fade to dark as it nears the end; the closing band and the footer are simply dark.
+- peec's "agent surface" and "early access" blocks and its "Ask AI about us" row are left out: kinetube has nothing true to put there.
+- The pictures use the site's neutral palette rather than the app's orange `spin` accent, so the page reads as one surface; the app's sidebar, page names and controls are unchanged in them.
+
+**Reasoning:** the owner asked for the landing page to match peec.ai in layout, spacing, type, colour, shadows and motion, filled with kinetube's own copy and realistic pictures of the app, and for the whole site, docs included, to use the same fonts and colours with only the logo kept. The site was already a separate project (ADR-040), so its tokens can leave the app's palette without touching the app. Drawing the pictures in React keeps them sharp, themeable and cheap, and lets the real labels be checked against the frontend. The deviations keep the page accessible and true: nothing on it claims a customer, a rating or a number kinetube does not have.

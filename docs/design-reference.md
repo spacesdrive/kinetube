@@ -213,17 +213,38 @@ Icons are Lucide, at 16 px in navigation and controls and 18 to 20 px in empty s
 
 ## Website
 
-The website in `site/` (`docs/workflows/SITE.md`) uses the app's tokens with the same values, switched by a `data-theme` attribute instead of the `dark` class, so the theme is set before the first paint. Any element can carry `data-theme`, which lets a picture show the other theme with real tokens. It adds a few tokens of its own:
+The website in `site/` (`docs/workflows/SITE.md`) no longer shares the app's palette. Since 2.2.0 it follows the peec.ai home page (ADR-045): neutral greys, one near-black accent, Inter and Geist, hairline guide lines and soft layered shadows. Its tokens live in `site/src/index.css` and switch with a `data-theme` attribute set before the first paint; the `dark-scope` class gives any element the dark tokens, and the `band` class turns a section into the always-dark finale. The app itself keeps the brand tokens above, and the logo is the same on both.
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `panel-deep` | `#2d292d` | `#0e0c0e` | The ground a product picture sits on, and the closing band |
-| `on-deep` | `#f2eeea` | `#f2eeea` | Text on `panel-deep` (12.4:1 and 16.9:1) |
-| `on-deep-muted` | `#c9c2c6` | `#c9c2c6` | Secondary text on `panel-deep` (8.2:1 and 11.2:1) |
-| `on-deep-accent` | `#ff8a62` | `#ff8a62` | Accent words on `panel-deep` (6.2:1 and 8.4:1) |
-| `radius-panel` | 32px | 32px | Feature panels, as measured on activepieces.com |
+| `app` | `#f7f7f7` | `#0f0f0f` | The page |
+| `surface` | `#f2f2f2` | `#1c1c1c` | Grey cards, pills and chips |
+| `surface-elevated` | `#ffffff` | `#171717` | Windows, cards and the secondary button face |
+| `guide` | `#ebebeb` | `#222222` | The column's guide lines and hairlines |
+| `line`, `line-strong` | 8% and 14% ink | 8% and 14% white | Borders |
+| `ink` | `#171717` | `#f5f5f5` | Text and the primary button |
+| `ink-soft` | `#404040` | `#d1d1d1` | Links and secondary text |
+| `ink-muted` | `#666666` | `#a3a3a3` | Muted text: 5.36:1 on `app` in light, 7.60:1 in dark. peec uses 50% ink (about 3.9:1), which fails AA |
+| `ink-faint` | `#a3a3a3` | `#5d5d5d` | Decoration only, never text |
+| `info-text`, `success-text`, `warning-text`, `error-text` | `#1447e6`, `#008236`, `#a14800`, `#c10007` | `#7fb2ff`, `#4ade80`, `#ffb86a`, `#ff8a8f` | Status text, each at least 4.5:1 on its soft fill (lowest: success, 4.69:1) |
+| `band`, `on-band`, `on-band-muted` | `#171717`, `#ffffff`, `#a3a3a3` | same | The finale and the footer (7.11:1 for muted text) |
+| `shadow-window` | `0 7px 7px rgba(0,0,0,.04), 0 26px 13px rgba(0,0,0,.03), 0 59px 17.5px rgba(0,0,0,.02), 0 105px 21px rgba(0,0,0,.01)` | darker | App windows in the pictures, as measured on peec |
+| `ease-out-expo` | `cubic-bezier(0.22, 1, 0.36, 1)` | | Entrances, reveals, the FAQ |
+| `ease-out-cubic` | `cubic-bezier(0.33, 1, 0.68, 1)` | | Tab swaps |
+| `ease-spring` | a `linear()` curve, 0.42s, about 1.5% overshoot | | Button and link colour |
 
-The brand kit has no graphic elements beyond the logo and forbids using the mark as decoration, so panels carry three open arcs (`OrbitArt` in `site/src/components/brand.tsx`) that echo the mark's turn without copying it: `spin` on `panel-deep`, and `spin-text` at 55% on `spin-soft`.
+| Type | Font | Size and line height | Weight | Tracking |
+|---|---|---|---|---|
+| Body | Inter | 16 / 22.4 | 400 | -0.2px |
+| Hero heading | Geist | 64 / 57.6 (40 / 40 on phones) | 520 | -1.92px |
+| Section heading | Geist | 48 / 50.4 (32 / 33.6) | 520 | -1.44px |
+| Statement | Geist | 24 / 28.8 | 520 | -0.48px |
+| Card title | Geist | 24 / 26.4 | 520 | -0.72px |
+| Note text | Geist | 16 / 24 | 420 | -0.32px |
+| Navigation | Inter | 14 / 16.8 | 400 | -0.2px |
+| Wordmark | Unbounded | from the logo size | 600 | |
+
+Buttons are 36px in the navbar and 44px in the hero, 6px radius; the secondary button is a white face inside a one-pixel gradient ring with a 7px radius. Every button, link and control reaches a 44px target.
 
 ## Screenshots
 

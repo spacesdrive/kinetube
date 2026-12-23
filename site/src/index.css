@@ -1,140 +1,218 @@
 @import 'tailwindcss';
 
-/* the brand faces, self-hosted; both are SIL Open Font License 1.1 and variable, so every weight is real */
+/* Inter for text and Geist for headings, self-hosted and variable; Unbounded only draws the logo's wordmark. All three are SIL Open Font License 1.1 */
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist';
+  src: url('/fonts/geist-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
 @font-face {
   font-family: 'Unbounded';
   src: url('/fonts/unbounded-latin-wght-normal.woff2') format('woff2');
   font-weight: 200 900;
   font-display: swap;
 }
-@font-face {
-  font-family: 'DM Sans';
-  src: url('/fonts/dm-sans-latin-wght-normal.woff2') format('woff2');
-  font-weight: 100 1000;
-  font-display: swap;
-}
 
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark-scope, .dark-scope *));
 
-/* the app's tokens (frontend/src/styles/tokens.css, docs/design-reference.md), contrast-checked in both themes */
-/* also on any element with data-theme, so a picture of the other theme can use the real tokens */
+/* the site's neutral system (docs/design-reference.md, "Website"); every text pair is checked for WCAG AA */
+/* any element with data-theme, or the dark-scope class, takes that theme's tokens, so a dark picture can sit on a light page */
 :root,
 [data-theme='light'] {
-  --app: #ffffff;
-  --surface: #f6f3f1;
+  --app: #f7f7f7;
+  --surface: #f2f2f2;
   --surface-elevated: #ffffff;
-  --surface-hover: rgb(45 41 45 / 0.05);
-  --surface-selected: rgb(45 41 45 / 0.08);
-  --line: rgb(45 41 45 / 0.1);
-  --line-strong: rgb(45 41 45 / 0.18);
-  --ink: #2d292d;
-  --ink-muted: #6b6469;
+  --surface-sunken: #fafafa;
+  --surface-hover: rgb(23 23 23 / 0.04);
+  --surface-selected: rgb(23 23 23 / 0.06);
+  --line: rgb(23 23 23 / 0.08);
+  --line-strong: rgb(23 23 23 / 0.14);
+  --guide: #ebebeb;
+  --ink: #171717;
+  --ink-soft: #404040;
+  --ink-muted: #666666;
+  /* decoration only, never text: icons beside a label, empty bars, chart grid */
+  --ink-faint: #a3a3a3;
   --ink-inverse: #ffffff;
-  --spin: #e4572e;
-  --spin-hover: #d64c24;
-  --spin-soft: #fbe3d9;
-  --spin-text: #b5401a;
-  --on-spin: #1a1719;
-  --success: #16683e;
-  --success-soft: #e8f0ec;
-  --warning: #7a4f00;
-  --warning-soft: #f2ede6;
-  --info: #2457b0;
-  --info-soft: #e9eef7;
-  --error: #ad2a23;
-  --error-soft: #f7eae9;
-  --focus: var(--spin-text);
-  /* the deep panel that holds a product picture: ink in the light theme, a step below the page in the dark one */
-  --panel-deep: #2d292d;
-  /* text on the deep panel, which stays dark in both themes */
-  --on-deep: #f2eeea;
-  --on-deep-muted: #c9c2c6;
-  --on-deep-accent: #ff8a62;
-  --elevation-popover: 0 8px 24px rgb(22 20 22 / 0.12), 0 0 0 1px var(--line);
-  --elevation-window: 0 1px 2px rgb(22 20 22 / 0.06), 0 30px 60px -30px rgb(22 20 22 / 0.35);
+  --accent: #171717;
+  --accent-hover: #2b2b2b;
+  --on-accent: #ffffff;
+  --focus: #171717;
+  --info: #155dfc;
+  --info-text: #1447e6;
+  --info-soft: #eff6ff;
+  --success: #00a63e;
+  --success-text: #008236;
+  --success-soft: #ecfdf3;
+  --warning: #e17100;
+  --warning-text: #a14800;
+  --warning-soft: #fff7ed;
+  --error: #e7000b;
+  --error-text: #c10007;
+  --error-soft: #fef2f2;
+  --chip-violet: #f0f2ff;
+  --chip-violet-line: #e0e2fa;
+  --chip-violet-text: #4f39d6;
+  --chart-1: #266df0;
+  --chart-2: #c859ff;
+  --chart-3: #ff7a59;
+  --chart-4: #479fdb;
+  --chart-5: #33753e;
+  --chart-6: #f8d749;
+  --shadow-button: 0 4px 4px rgb(23 23 23 / 0.04);
+  --shadow-card: 0 1px 2px rgb(23 23 23 / 0.08), 0 0 0 1px rgb(23 23 23 / 0.05);
+  --shadow-float: 0 10px 15px -3px rgb(23 23 23 / 0.08), 0 4px 6px -4px rgb(23 23 23 / 0.1), 0 0 0 1px rgb(23 23 23 / 0.08);
+  --shadow-window: 0 7px 7px rgb(0 0 0 / 0.04), 0 26px 13px rgb(0 0 0 / 0.03), 0 59px 17.5px rgb(0 0 0 / 0.02), 0 105px 21px rgb(0 0 0 / 0.01);
+  --ring-secondary: linear-gradient(rgb(157 157 157 / 0.12), rgb(0 0 0 / 0.12));
   color-scheme: light;
 }
 
-[data-theme='dark'] {
-  --app: #161416;
-  --surface: #211e21;
-  --surface-elevated: #282428;
-  --surface-hover: rgb(242 238 234 / 0.05);
-  --surface-selected: rgb(242 238 234 / 0.08);
-  --line: rgb(242 238 234 / 0.08);
-  --line-strong: rgb(242 238 234 / 0.15);
-  --ink: #f2eeea;
-  --ink-muted: #a8a1a6;
-  --ink-inverse: #2d292d;
-  --spin: #f07045;
-  --spin-hover: #f5855f;
-  --spin-soft: #3a2219;
-  --spin-text: #ff8a62;
-  --on-spin: #1a1719;
-  --success: #5cc98f;
-  --success-soft: #293630;
-  --warning: #f0b95a;
-  --warning-soft: #3e3429;
-  --info: #7fb2ff;
-  --info-soft: #2e3340;
-  --error: #ff7a70;
-  --error-soft: #402b2c;
-  --panel-deep: #0e0c0e;
-  --elevation-popover: 0 8px 24px rgb(0 0 0 / 0.4), 0 0 0 1px var(--line);
-  --elevation-window: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 30px 60px -30px rgb(0 0 0 / 0.8);
+[data-theme='dark'],
+.dark-scope {
+  --app: #0f0f0f;
+  --surface: #1c1c1c;
+  --surface-elevated: #171717;
+  --surface-sunken: #131313;
+  --surface-hover: rgb(255 255 255 / 0.05);
+  --surface-selected: rgb(255 255 255 / 0.08);
+  --line: rgb(255 255 255 / 0.08);
+  --line-strong: rgb(255 255 255 / 0.15);
+  --guide: #222222;
+  --ink: #f5f5f5;
+  --ink-soft: #d1d1d1;
+  --ink-muted: #a3a3a3;
+  --ink-faint: #5d5d5d;
+  --ink-inverse: #171717;
+  --accent: #f5f5f5;
+  --accent-hover: #e0e0e0;
+  --on-accent: #171717;
+  --focus: #ffffff;
+  --info: #3b82f6;
+  --info-text: #7fb2ff;
+  --info-soft: #172033;
+  --success: #00c951;
+  --success-text: #4ade80;
+  --success-soft: #12261a;
+  --warning: #fe9a00;
+  --warning-text: #ffb86a;
+  --warning-soft: #2b1d0e;
+  --error: #fb2c36;
+  --error-text: #ff8a8f;
+  --error-soft: #2d1415;
+  --chip-violet: #1e1b3a;
+  --chip-violet-line: #2e2a52;
+  --chip-violet-text: #b4a8ff;
+  --shadow-button: 0 4px 4px rgb(0 0 0 / 0.3);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 0 0 1px rgb(255 255 255 / 0.06);
+  --shadow-float: 0 10px 15px -3px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.08);
+  --shadow-window: 0 7px 7px rgb(0 0 0 / 0.2), 0 26px 13px rgb(0 0 0 / 0.15), 0 59px 17.5px rgb(0 0 0 / 0.1);
+  --ring-secondary: linear-gradient(rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.08));
   color-scheme: dark;
+}
+
+/* the call to action and the footer stay dark in both themes */
+.band {
+  --band: #171717;
+  --on-band: #ffffff;
+  --on-band-muted: #a3a3a3;
+  --band-line: rgb(255 255 255 / 0.12);
+  --band-raise: rgb(255 255 255 / 0.08);
+  --band-raise-hover: rgb(255 255 255 / 0.14);
+  --band-button-hover: #e5e5e5;
+  --focus: #ffffff;
 }
 
 @theme inline {
   --color-app: var(--app);
   --color-surface: var(--surface);
   --color-surface-elevated: var(--surface-elevated);
+  --color-surface-sunken: var(--surface-sunken);
   --color-surface-hover: var(--surface-hover);
   --color-surface-selected: var(--surface-selected);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
+  --color-guide: var(--guide);
   --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
   --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
   --color-ink-inverse: var(--ink-inverse);
-  --color-spin: var(--spin);
-  --color-spin-hover: var(--spin-hover);
-  --color-spin-soft: var(--spin-soft);
-  --color-spin-text: var(--spin-text);
-  --color-on-spin: var(--on-spin);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
+  --color-focus: var(--focus);
+  --color-info: var(--info);
+  --color-info-text: var(--info-text);
+  --color-info-soft: var(--info-soft);
   --color-success: var(--success);
+  --color-success-text: var(--success-text);
   --color-success-soft: var(--success-soft);
   --color-warning: var(--warning);
+  --color-warning-text: var(--warning-text);
   --color-warning-soft: var(--warning-soft);
-  --color-info: var(--info);
-  --color-info-soft: var(--info-soft);
   --color-error: var(--error);
+  --color-error-text: var(--error-text);
   --color-error-soft: var(--error-soft);
-  --color-panel-deep: var(--panel-deep);
-  --color-on-deep: var(--on-deep);
-  --color-on-deep-muted: var(--on-deep-muted);
-  --color-on-deep-accent: var(--on-deep-accent);
-  --color-focus: var(--focus);
-  --shadow-popover: var(--elevation-popover);
-  --shadow-window: var(--elevation-window);
+  --color-chip-violet: var(--chip-violet);
+  --color-chip-violet-line: var(--chip-violet-line);
+  --color-chip-violet-text: var(--chip-violet-text);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+  --color-band: var(--band);
+  --color-on-band: var(--on-band);
+  --color-on-band-muted: var(--on-band-muted);
+  --color-band-line: var(--band-line);
+  --color-band-raise: var(--band-raise);
+  --color-band-raise-hover: var(--band-raise-hover);
+  --color-band-button-hover: var(--band-button-hover);
+  --shadow-button: var(--shadow-button);
+  --shadow-card: var(--shadow-card);
+  --shadow-float: var(--shadow-float);
+  --shadow-window: var(--shadow-window);
+  --shadow-popover: var(--shadow-float);
 }
 
 @theme {
-  /* the platforms' own colours, only for their marks */
-  --color-youtube: #ff0000;
-  --color-instagram: #e1306c;
+  /* the dark label over a video thumbnail, the same in both themes */
+  --color-scrim: rgb(0 0 0 / 0.75);
+  --color-on-scrim: #ffffff;
 
-  --font-display: 'Unbounded', 'DM Sans', system-ui, sans-serif;
-  --font-sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* the services' own colours from Simple Icons, only for their marks */
+  --color-brand-youtube: #ff0000;
+  --color-brand-instagram: #ff0069;
+  --color-brand-ffmpeg: #007808;
+  --color-brand-huggingface: #ffd21e;
+  --color-brand-python: #3776ab;
+  --color-brand-pypi: #3775a9;
+
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-heading: 'Geist', 'Inter', system-ui, sans-serif;
+  --font-logo: 'Unbounded', 'Geist', system-ui, sans-serif;
   --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, monospace;
 
-  --radius-row: 8px;
-  --radius-control: 10px;
-  --radius-card: 16px;
-  --radius-choice: 20px;
-  --radius-panel: 32px;
+  --radius-chip: 6px;
+  --radius-row: 6px;
+  --radius-button: 6px;
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-panel: 16px;
 
-  --ease-brand: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --ease-panel: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-cubic: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-panel-glide: cubic-bezier(0.4, 0, 0.2, 1);
+  /* a spring with about 1.5% overshoot, peec's colour change on buttons and links */
+  --ease-spring: linear(0, 0.0246, 0.0865, 0.1711, 0.2674, 0.3673, 0.465, 0.5567, 0.64, 0.7137, 0.7775, 0.8315, 0.8763, 0.9127, 0.9417, 0.9643, 0.9814, 0.994, 1.0029, 1.0089, 1.0125, 1.0145, 1.0152, 1.0149, 1.0141, 1.0128, 1.0114, 1.0099, 1.0084, 1.007, 1.0057, 1.0045, 1.0035, 1.0027, 1.002, 1.0014, 1.001, 1.0006, 1.0003, 1.0001, 1);
 }
 
 @layer base {
@@ -147,6 +225,9 @@
     background-color: var(--app);
     color: var(--ink);
     font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 22.4px;
+    letter-spacing: -0.2px;
     -webkit-font-smoothing: antialiased;
   }
   * {
@@ -157,55 +238,219 @@
     outline-offset: 2px;
   }
   ::selection {
-    background: var(--spin-soft);
+    background: var(--surface-selected);
   }
 }
 
-/* headlines: Unbounded SemiBold in sentence case, kept short because the face is wide */
+/* the type scale measured on peec.ai at 1440 px, with the phone sizes it switches to */
+@utility text-hero {
+  font-family: var(--font-heading);
+  font-weight: 520;
+  font-size: 40px;
+  line-height: 40px;
+  letter-spacing: -1.2px;
+  text-wrap: balance;
+  @media (width >= 48rem) {
+    font-size: 64px;
+    line-height: 57.6px;
+    letter-spacing: -1.92px;
+  }
+}
+@utility text-section {
+  font-family: var(--font-heading);
+  font-weight: 520;
+  font-size: 32px;
+  line-height: 33.6px;
+  letter-spacing: -0.96px;
+  text-wrap: balance;
+  @media (width >= 48rem) {
+    font-size: 48px;
+    line-height: 50.4px;
+    letter-spacing: -1.44px;
+  }
+}
+@utility text-statement {
+  font-family: var(--font-heading);
+  font-weight: 520;
+  font-size: 20px;
+  line-height: 24px;
+  letter-spacing: -0.4px;
+  @media (width >= 48rem) {
+    font-size: 24px;
+    line-height: 28.8px;
+    letter-spacing: -0.48px;
+  }
+}
+@utility text-card-title {
+  font-family: var(--font-heading);
+  font-weight: 520;
+  font-size: 24px;
+  line-height: 26.4px;
+  letter-spacing: -0.72px;
+}
+@utility text-stat {
+  font-family: var(--font-heading);
+  font-weight: 520;
+  font-size: 48px;
+  line-height: 48px;
+  letter-spacing: -1.92px;
+  @media (width >= 48rem) {
+    font-size: 64px;
+    line-height: 64px;
+    letter-spacing: -2.56px;
+  }
+}
+@utility text-lead {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 22.4px;
+  letter-spacing: -0.2px;
+}
+/* peec's muted paragraphs are Geist at 420; the colour is #666, not peec's 50% ink, which fails AA */
+@utility text-body {
+  font-family: var(--font-heading);
+  font-weight: 420;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.2px;
+}
+@utility text-title {
+  font-family: var(--font-heading);
+  font-weight: 520;
+  font-size: 16px;
+  line-height: 21.6px;
+  letter-spacing: -0.32px;
+}
+@utility text-ui {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.14px;
+}
+@utility text-date {
+  font-size: 12px;
+  line-height: 16.8px;
+  letter-spacing: -0.1px;
+}
+
+/* headings in the docs, the same face and weight as the landing page */
 @utility display {
-  font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-family: var(--font-heading);
+  font-weight: 520;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
-/* the brand's label style: one or two words, uppercase */
+/* a small heading over a group of links or fields */
 @utility label {
-  font-family: var(--font-sans);
+  font-family: var(--font-heading);
   font-size: 12px;
-  line-height: 16px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  line-height: 16.8px;
+  font-weight: 500;
+  letter-spacing: 0;
 }
 
-/* the page column, 1216px of content like the Activepieces sections */
+/* the 1248 px column between peec's guide lines, x 96 to 1344 at 1440 px */
 @utility container-page {
   width: 100%;
-  max-width: 1280px;
+  max-width: 1296px;
   margin-inline: auto;
-  padding-inline: 1rem;
-  @media (width >= 48rem) {
-    padding-inline: 1.5rem;
-  }
-  @media (width >= 64rem) {
-    padding-inline: 2rem;
-  }
+  padding-inline: 1.5rem;
 }
 
 /* the hero's entrance, in CSS so the first screen needs no animation library */
-@keyframes rise-in {
+@keyframes hero-in {
   from {
     opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
+    transform: translateY(12px);
   }
 }
-.rise-in {
-  animation: rise-in 600ms var(--ease-brand) var(--delay, 0ms) both;
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+.hero-in {
+  animation: hero-in 900ms var(--ease-out-expo) var(--delay, 0ms) backwards;
+}
+.hero-rise {
+  animation: hero-rise 900ms var(--ease-out-expo) var(--delay, 0ms) backwards;
+}
+
+/* a picture or tab panel arriving: from a 2px blur, slightly small and clear */
+@keyframes swap-in {
+  from {
+    opacity: 0;
+    filter: blur(2px);
+    transform: scale(0.97);
+  }
+}
+.swap-in {
+  animation: swap-in 350ms var(--ease-out-cubic) backwards;
+}
+
+/* the active tab's bar fills over the six seconds it stays open */
+@keyframes loader-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* the mission's streaming steps */
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes word-in {
+  from {
+    opacity: 0;
+    filter: blur(2px);
+  }
+}
+@keyframes shimmer {
+  from {
+    background-position-x: 100%;
+  }
+  to {
+    background-position-x: 0%;
+  }
+}
+.shimmer {
+  background-image: linear-gradient(90deg, var(--ink-muted) 0%, var(--ink-muted) 40%, var(--ink) 50%, var(--ink-muted) 60%, var(--ink-muted) 100%);
+  background-size: 300% 100%;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 2s linear infinite;
+}
+
+/* chart lines and progress bars drawing in from the left */
+@keyframes draw-in {
+  from {
+    clip-path: inset(-8px calc(100% + 8px) -8px -8px);
+  }
+  to {
+    clip-path: inset(-8px);
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 @keyframes nav-panel-in {
@@ -213,92 +458,80 @@
     opacity: 0;
     transform: translateY(-6px);
   }
-  to {
-    opacity: 1;
-    transform: none;
-  }
 }
 .nav-panel-in {
-  animation: nav-panel-in 280ms var(--ease-panel) both;
-}
-
-/* the brand's signature move: one short clockwise turn that eases to a stop */
-@keyframes brand-turn {
-  from {
-    transform: rotate(-120deg);
-  }
-  to {
-    transform: none;
-  }
-}
-.brand-turn {
-  animation: brand-turn 900ms var(--ease-brand) var(--delay, 0ms) both;
-}
-
-@keyframes caret-blink {
-  50% {
-    opacity: 0;
-  }
-}
-.caret {
-  animation: caret-blink 1s step-end infinite;
-}
-
-/* the hero's download: the bar fills, Complete appears, and the loop starts again */
-@keyframes hero-progress {
-  0%,
-  12% {
-    width: 0;
-  }
-  70%,
-  100% {
-    width: 100%;
-  }
-}
-@keyframes hero-done {
-  0%,
-  72% {
-    opacity: 0;
-    transform: scale(0.8);
-  }
-  78%,
-  96% {
-    opacity: 1;
-    transform: none;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-.hero-progress {
-  animation: hero-progress 7s var(--ease-brand) infinite;
-}
-.hero-done {
-  animation: hero-done 7s var(--ease-brand) infinite;
+  animation: nav-panel-in 280ms var(--ease-out-expo) both;
 }
 
 @keyframes fade-in {
   from {
     opacity: 0;
   }
-  to {
-    opacity: 1;
-  }
+}
+
+/* a block settling into place the first time it scrolls into view */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  filter: blur(2px);
+  transition:
+    opacity 900ms var(--ease-out-expo),
+    transform 900ms var(--ease-out-expo),
+    filter 900ms var(--ease-out-expo);
+  transition-delay: var(--delay, 0ms);
+}
+.reveal[data-shown] {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* a picture runs off the bottom of its stage: a 2px blur and a wash into the ground, over the lower third only */
+.stage-fade {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 34%;
+  pointer-events: none;
+  background-image: linear-gradient(to top, var(--app) 12%, transparent);
+  backdrop-filter: blur(2px);
+  mask-image: linear-gradient(transparent, black 45%);
+}
+
+/* full-width hairlines fade out past the guide lines, as on peec */
+.hairline {
+  height: 1px;
+  background: var(--guide);
+  mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+}
+
+/* the page's pause control stops every loop at once */
+html[data-motion='paused'] .loop,
+html[data-motion='paused'] .loop *,
+html[data-motion='paused'] .shimmer {
+  animation-play-state: paused !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rise-in,
-  .brand-turn {
-    animation: fade-in 200ms linear both;
+  .hero-in,
+  .hero-rise,
+  .swap-in,
+  .nav-panel-in {
+    animation: fade-in 200ms linear backwards;
   }
-  .nav-panel-in,
-  .caret,
-  .hero-progress,
-  .hero-done {
-    animation: none;
+  .loop,
+  .loop *,
+  .shimmer {
+    animation: none !important;
   }
-  .hero-progress {
-    width: 100%;
+  .reveal {
+    transform: none;
+    filter: none;
+    transition: opacity 200ms linear;
+  }
+  .shimmer {
+    color: var(--ink-muted);
+    background: none;
   }
 }
 

@@ -62,3 +62,6 @@ skills-lock.json
 .agents
 run-server.bat
 __pycache__/
+
+# reference captures of other sites, kept local for design study
+.reference/

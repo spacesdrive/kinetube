@@ -21,12 +21,12 @@ function MenuEntry({ item, onDone, onHover }: { item: MenuItem; onDone: () => vo
   const Icon = item.icon;
   const body = (
     <>
-      <span className="grid size-10 shrink-0 place-items-center rounded-control bg-surface text-ink">
-        <Icon className="size-5" />
+      <span className="grid size-9 shrink-0 place-items-center rounded-control bg-surface text-ink">
+        <Icon className="size-4" />
       </span>
       <span className="flex min-w-0 flex-col gap-0.5 text-left">
-        <span className="text-[15px] font-semibold text-ink">{item.title}</span>
-        <span className="text-[13px] text-ink-muted">{item.description}</span>
+        <span className="text-ui font-medium text-ink">{item.title}</span>
+        <span className="text-[13px] leading-[18px] text-ink-muted">{item.description}</span>
       </span>
     </>
   );
@@ -65,7 +65,7 @@ export function MenuColumns({ columns, onDone, isStacked = false }: MenuColumnsP
           width: spot?.width ?? 0,
           height: spot?.height ?? 0,
           opacity: spot && !spot.isHidden ? 1 : 0,
-          transition: 'opacity 130ms ease, left 220ms var(--ease-panel), top 220ms var(--ease-panel), width 220ms var(--ease-panel), height 220ms var(--ease-panel)',
+          transition: 'opacity 130ms ease, left 220ms var(--ease-out-expo), top 220ms var(--ease-out-expo), width 220ms var(--ease-out-expo), height 220ms var(--ease-out-expo)',
         }}
       />
       {columns.map((column) => (

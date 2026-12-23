@@ -32,8 +32,8 @@ export const MENUS: Menu[] = [
       {
         heading: 'Download',
         items: [
-          { title: 'YouTube', description: 'Videos, Shorts and MP3, up to 4K', href: '/#youtube', icon: YouTubeIcon },
-          { title: 'Playlists and channels', description: 'Tick the videos you want', href: '/docs/guides/youtube', icon: ListChecks },
+          { title: 'YouTube', description: 'Videos, Shorts and MP3, up to 4K', href: '/#download', icon: YouTubeIcon },
+          { title: 'Playlists and channels', description: 'Tick the videos you want', href: '/#collections', icon: ListChecks },
           { title: 'Instagram', description: 'Posts, reels, stories and profiles', href: '/#instagram', icon: InstagramIcon },
         ],
       },
@@ -41,15 +41,15 @@ export const MENUS: Menu[] = [
         heading: 'Work with files',
         items: [
           { title: 'Transcription', description: 'Whisper, on your own computer', href: '/#transcribe', icon: FileText },
-          { title: 'Batch download', description: 'Many links in one run', href: '/#details', icon: Layers },
-          { title: 'Pause and resume', description: 'Pick a download up later', href: '/#details', icon: Pause },
+          { title: 'Batch download', description: 'Many links in one run', href: '/#keep', icon: Layers },
+          { title: 'Pause and resume', description: 'Pick a download up later', href: '/#keep', icon: Pause },
         ],
       },
       {
         heading: 'Open source',
         items: [
           { title: 'GitHub', description: 'Read every line', href: GITHUB_URL, icon: GitHubIcon },
-          { title: 'The tools inside', description: 'yt-dlp, FFmpeg, whisper.cpp', href: '/#tools', icon: Cpu },
+          { title: 'The tools inside', description: 'yt-dlp, FFmpeg, whisper.cpp', href: '/#built-on', icon: Cpu },
           { title: 'Changelog', description: 'What changed in each release', href: CHANGELOG_URL, icon: History },
         ],
       },

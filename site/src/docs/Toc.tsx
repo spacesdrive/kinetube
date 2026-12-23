@@ -47,7 +47,7 @@ export function Toc({ article, pageKey }: TocProps) {
       <ul className="flex flex-col gap-2.5 text-sm">
         {items.map((item) => (
           <li key={item.id} className={cn(item.level === 3 && 'pl-4')}>
-            <a href={`#${item.id}`} className={cn('transition-colors', active === item.id ? 'font-medium text-spin-text' : 'text-ink-muted hover:text-ink')}>{item.text}</a>
+            <a href={`#${item.id}`} className={cn('transition-colors', active === item.id ? 'font-medium text-ink' : 'text-ink-muted hover:text-ink')}>{item.text}</a>
           </li>
         ))}
       </ul>

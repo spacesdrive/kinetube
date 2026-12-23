@@ -27,7 +27,7 @@ export function DocsSidebar({ tab, current, onNavigate }: DocsSidebarProps) {
                     to={page.slug ? `/docs/${page.slug}` : '/docs'}
                     onClick={onNavigate}
                     aria-current={isActive ? 'page' : undefined}
-                    className={cn('flex items-center gap-3 rounded-control px-3 py-1.5 text-[15px] transition-colors', isActive ? 'bg-spin-soft font-medium text-spin-text' : 'text-ink-muted hover:bg-surface-hover hover:text-ink')}
+                    className={cn('flex items-center gap-3 rounded-control px-3 py-1.5 text-[15px] transition-colors', isActive ? 'bg-surface-selected font-medium text-ink' : 'text-ink-muted hover:bg-surface-hover hover:text-ink')}
                   >
                     <Icon className="size-[18px] shrink-0" />
                     {page.title}

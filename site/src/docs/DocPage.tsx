@@ -60,10 +60,10 @@ const FOOTER_LINK = 'inline-flex items-center gap-2 rounded-full border border-l
 function PageNotFound() {
   return (
     <article id="doc-content" className="min-w-0 flex-1 py-12">
-      <p className="label text-spin-text">Error 404</p>
+      <p className="label text-ink-muted">Error 404</p>
       <h1 className="display mt-3 text-[32px] leading-[40px] text-ink">This docs page is not here.</h1>
       <p className="mt-4 text-lg text-ink-muted">
-        The link may be old. Use the search above, or <Link to="/docs" className="font-medium text-spin-text underline underline-offset-4">start from the docs home</Link>.
+        The link may be old. Use the search above, or <Link to="/docs" className="font-medium text-ink underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-ink">start from the docs home</Link>.
       </p>
     </article>
   );
@@ -97,7 +97,7 @@ export default function DocPage() {
   return (
     <>
       <article id="doc-content" ref={setArticle} className="min-w-0 flex-1 py-10 lg:max-w-[46rem]">
-        {entry && <p className="text-sm font-semibold text-spin-text">{entry.group.label}</p>}
+        {entry && <p className="text-sm font-medium text-ink-muted">{entry.group.label}</p>}
         <h1 className="display mt-2 text-[30px] leading-[38px] text-ink md:text-[34px] md:leading-[42px]">{module?.meta.title ?? entry?.title}</h1>
         {/* until the page arrives, its space is held so nothing below it jumps */}
         {module ? <p className="mt-3 text-lg leading-7 text-ink-muted">{module.meta.description}</p> : <div className="mt-3 h-7" aria-hidden="true" />}
@@ -119,8 +119,8 @@ export default function DocPage() {
               <a href={`${ISSUES_URL}?title=${encodeURIComponent(`Docs: ${entry?.title ?? slug}`)}`} target="_blank" rel="noopener noreferrer" className={FOOTER_LINK}><TriangleAlert className="size-4" />Raise issue</a>
             </div>
             <nav aria-label="Previous and next page" className="mt-8 flex justify-between gap-4">
-              {previous ? <Link to={previous.path} className="flex items-center gap-1.5 text-[15px] font-semibold text-ink hover:text-spin-text"><ChevronLeft className="size-4" />{previous.title}</Link> : <span />}
-              {next && <Link to={next.path} className="flex items-center gap-1.5 text-right text-[15px] font-semibold text-ink hover:text-spin-text">{next.title}<ChevronRight className="size-4" /></Link>}
+              {previous ? <Link to={previous.path} className="flex items-center gap-1.5 text-[15px] font-semibold text-ink hover:text-ink-soft"><ChevronLeft className="size-4" />{previous.title}</Link> : <span />}
+              {next && <Link to={next.path} className="flex items-center gap-1.5 text-right text-[15px] font-semibold text-ink hover:text-ink-soft">{next.title}<ChevronRight className="size-4" /></Link>}
             </nav>
           </>
         )}

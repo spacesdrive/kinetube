@@ -3,7 +3,6 @@ import type { ComponentPropsWithoutRef, ComponentType, ReactNode } from 'react';
 import { ArrowRight, Check, Copy, Info, Lightbulb, Link2, ShieldAlert, TriangleAlert } from 'lucide-react';
 import { Link } from 'react-router';
 
-import { OrbitArt } from '@/components/brand';
 import { cn } from '@/lib/cn';
 import { opensInNewTab } from '@/lib/links';
 
@@ -30,7 +29,7 @@ export function Heading({ level, children }: { level: 2 | 3; children?: ReactNod
   );
 }
 
-const LINK = 'font-medium text-spin-text underline decoration-spin-text/40 underline-offset-4 transition-colors hover:decoration-spin-text';
+const LINK = 'font-medium text-ink underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-ink';
 
 export function DocLink({ href = '', children, ...props }: ComponentPropsWithoutRef<'a'>) {
   if (href.startsWith('/') && !href.startsWith('//')) return <Link to={href} className={LINK}>{children}</Link>;
@@ -113,13 +112,14 @@ export function Cards({ children }: { children?: ReactNode }) {
   return <div className="my-8 grid grid-cols-1 gap-4 md:grid-cols-3">{children}</div>;
 }
 
-const CARD_ART = ['bottom-right', 'top-left', 'bottom-left'] as const;
+// the home page's guide grid, fading from a different corner on each card
+const CARD_FADE = ['[mask-image:linear-gradient(to_top_left,black,transparent)]', '[mask-image:linear-gradient(to_bottom_right,black,transparent)]', '[mask-image:linear-gradient(to_top_right,black,transparent)]'] as const;
 
 export function Card({ href, title, art = 0, children }: { href: string; title: string; art?: 0 | 1 | 2; children?: ReactNode }) {
   return (
     <Link to={href} className="group flex flex-col overflow-hidden rounded-card border border-line bg-surface-elevated transition-colors hover:border-line-strong">
-      <div className={cn('relative isolate h-24 overflow-hidden', art === 1 ? 'bg-spin-soft text-spin-text' : 'bg-panel-deep text-spin')}>
-        <OrbitArt placement={CARD_ART[art]} className="w-[80%]" />
+      <div aria-hidden="true" className="h-24 border-b border-line bg-surface">
+        <div className={cn('size-full bg-[linear-gradient(var(--guide)_1px,transparent_1px),linear-gradient(90deg,var(--guide)_1px,transparent_1px)] bg-[size:24px_24px]', CARD_FADE[art])} />
       </div>
       <div className="flex flex-1 flex-col gap-1.5 p-5">
         <p className="display flex items-center gap-1.5 text-base text-ink">

@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, ChevronRight, Menu, X } from 'lucide-react';
+import { ChevronRight, Menu, X } from 'lucide-react';
 import { Link, Outlet, useLocation } from 'react-router';
 
 import { Logo } from '@/components/brand';
+import { Button } from '@/components/Button';
 import { GitHubIcon } from '@/components/marks';
-import { Pill } from '@/components/Pill';
 import { ScrollManager } from '@/components/ScrollManager';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { cn } from '@/lib/cn';
@@ -19,7 +19,7 @@ function TabRow({ tab }: { tab: DocTab }) {
   return (
     <nav aria-label="Docs sections" className="mx-auto hidden h-12 max-w-[1440px] items-end gap-6 px-4 md:flex md:px-8">
       {DOC_TABS.map((item) => (
-        <Link key={item.id} to={firstPathOf(item)} aria-current={item.id === tab.id ? 'true' : undefined} className={cn('border-b-2 pb-3 text-[15px] font-medium transition-colors', item.id === tab.id ? 'border-spin text-ink' : 'border-transparent text-ink-muted hover:text-ink')}>
+        <Link key={item.id} to={firstPathOf(item)} aria-current={item.id === tab.id ? 'true' : undefined} className={cn('border-b-2 pb-3 text-[15px] font-medium transition-colors', item.id === tab.id ? 'border-ink text-ink' : 'border-transparent text-ink-muted hover:text-ink')}>
           {item.label}
         </Link>
       ))}
@@ -30,7 +30,7 @@ function TabRow({ tab }: { tab: DocTab }) {
 function Drawer({ tab, entry, onClose }: { tab: DocTab; entry: DocEntry | undefined; onClose: () => void }) {
   return (
     <div className="fixed inset-0 z-50 md:hidden" role="dialog" aria-modal="true" aria-label="Docs menu">
-      <button type="button" aria-label="Close the docs menu" className="absolute inset-0 bg-panel-deep/60" onClick={onClose} />
+      <button type="button" aria-label="Close the docs menu" className="absolute inset-0 bg-scrim/60" onClick={onClose} />
       <div className="relative flex h-full w-[min(20rem,85vw)] flex-col gap-6 overflow-y-auto bg-app px-3 py-4 shadow-popover">
         <div className="flex items-center justify-between px-3">
           <Logo size={24} />
@@ -39,7 +39,7 @@ function Drawer({ tab, entry, onClose }: { tab: DocTab; entry: DocEntry | undefi
         <Search className="px-3" />
         <nav aria-label="Docs sections" className="flex flex-wrap gap-2 px-3">
           {DOC_TABS.map((item) => (
-            <Link key={item.id} to={firstPathOf(item)} onClick={onClose} className={cn('rounded-full px-3 py-1 text-sm', item.id === tab.id ? 'bg-spin-soft font-medium text-spin-text' : 'bg-surface text-ink-muted')}>{item.label}</Link>
+            <Link key={item.id} to={firstPathOf(item)} onClick={onClose} className={cn('rounded-full px-3 py-1 text-sm', item.id === tab.id ? 'bg-surface-selected font-medium text-ink' : 'bg-surface text-ink-muted')}>{item.label}</Link>
           ))}
         </nav>
         <DocsSidebar tab={tab} current={entry} onNavigate={onClose} />
@@ -79,7 +79,7 @@ export default function DocsLayout() {
             <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="hidden items-center gap-2 rounded-full px-3 py-2 text-sm font-medium text-ink-muted hover:text-ink lg:flex"><GitHubIcon className="size-4" />GitHub</a>
             <Link to="/" className="hidden rounded-full px-3 py-2 text-sm font-medium text-ink-muted hover:text-ink lg:block">kinetube home</Link>
             <span className="ml-1 hidden sm:inline-flex">
-              <Pill href={DOWNLOAD_URL} size="sm" className="pr-3">Download<ArrowRight className="size-4" /></Pill>
+              <Button href={DOWNLOAD_URL}>Download</Button>
             </span>
             <ThemeToggle />
           </div>
